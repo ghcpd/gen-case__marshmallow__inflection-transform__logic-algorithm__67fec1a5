@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: marshmallow-code/marshmallow
+- Local repo: /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_claude-sonnet-4.6_8j0cnkdy/repo  (read & edit files here)
+- Docker container: bugbash-157e9b07  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Serialized output now includes write-only fields after upgrading
+
+I just upgraded marshmallow to the latest version and noticed something weird with my API responses. Fields that are supposed to be hidden during serialization are now showing up in the output.
+
+I have a user schema where the `password` field is marked as write-only (so it should only be accepted during input, never exposed in output). After the upgrade, when I serialize a user object, the password hash is appearing in the JSON response sent to clients. This is a pretty serious issue for us since we're leaking sensitive data.
+
+At the same time, I also noticed that some fields that should ONLY appear in the output (like computed timestamps and formatted display names) are now missing from the serialized data. My frontend is breaking because it relies on those read-only fields being present in API responses.
+
+So it seems like the visibility of fields got flipped somehow? Write-only stuff is showing up, and read-only stuff is disappearing.
+
+I'm running Python 3.10 on Ubuntu. I tried clearing my pip cache and reinstalling from scratch but the issue persists. Maybe something changed with how field visibility is determined internally? Or could it be a Python version compatibility issue?
+
+This is blocking our deployment since we can't have passwords leaking in API responses.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-157e9b07 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_claude-sonnet-4.6_8j0cnkdy/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-157e9b07 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_context.py::TestContext::test_function_field_handles_bound_serializer tests/test_context.py::TestContext::test_nested_fields_inherit_context tests/test_schema.py::TestDeeplyNestedListLoadOnly::test_load_only tests/test_schema.py::TestDeeplyNestedLoadOnly::test_load_only tests/test_schema.py::TestFromDict::test_meta_options_are_applied tests/test_schema.py::TestLoadOnly::test_load_only tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::test_custom_field tests/test_schema.py::test_data_key_collision[None] tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_function_field tests/test_schema.py::test_method_field tests/test_schema.py::test_nested_lambda tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error tests/test_serialization.py::TestFieldSerialization::test_serialize_with_load_only_param -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_claude-sonnet-4.6_8j0cnkdy/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_claude-sonnet-4.6_8j0cnkdy/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-157e9b07 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_context.py::TestContext::test_function_field_handles_bound_serializer tests/test_context.py::TestContext::test_nested_fields_inherit_context tests/test_schema.py::TestDeeplyNestedListLoadOnly::test_load_only tests/test_schema.py::TestDeeplyNestedLoadOnly::test_load_only tests/test_schema.py::TestFromDict::test_meta_options_are_applied tests/test_schema.py::TestLoadOnly::test_load_only tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::test_custom_field tests/test_schema.py::test_data_key_collision[None] tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_function_field tests/test_schema.py::test_method_field tests/test_schema.py::test_nested_lambda tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error tests/test_serialization.py::TestFieldSerialization::test_serialize_with_load_only_param -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_claude-sonnet-4.6_8j0cnkdy/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
