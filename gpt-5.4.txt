@@ -1,0 +1,755 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `b2863d26-48cb-41c0-848a-45bbc4f74e4d`  
+> - **Started:** 4/23/2026, 1:56:15 AM  
+> - **Duration:** 49s  
+> - **Exported:** 4/23/2026, 1:57:04 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_8b2a38e3.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and checking the repo state so I can make the right change cleanly.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_8b2a38e3.txt.**
+
+/tmp/prompt_8b2a38e3.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo  (read & edit files here)
+8. - Docker container: bugbash-3c30c477  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Serialized output now includes write-only fields after upgrading
+12. 
+13. I just upgraded marshmallow to the latest version and noticed something weird with my API responses. Fields that are supposed to be hidden during serialization are now showing up in the output.
+14. 
+15. I have a user schema where the `password` field is marked as write-only (so it should only be accepted during input, never exposed in output). After the upgrade, when I serialize a user object, the password hash is appearing in the JSON response sent to clients. This is a pretty serious issue for us since we're leaking sensitive data.
+16. 
+17. At the same time, I also noticed that some fields that should ONLY appear in the output (like computed timestamps and formatted display names) are now missing from the serialized data. My frontend is breaking because it relies on those read-only fields being present in API responses.
+18. 
+19. So it seems like the visibility of fields got flipped somehow? Write-only stuff is showing up, and read-only stuff is disappearing.
+20. 
+21. I'm running Python 3.10 on Ubuntu. I tried clearing my pip cache and reinstalling from scratch but the issue persists. Maybe something changed with how field visibility is determined internally? Or could it be a Python version compatibility issue?
+22. 
+23. This is blocking our deployment since we can't have passwords leaking in API responses.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-3c30c477 bash -c "cd /repo && pip install -e '.[dev]'"
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-3c30c477 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_context.py::TestContext::test_function_field_handles_bound_serializer tests/test_context.py::TestContext::test_nested_fields_inherit_context tests/test_schema.py::TestDeeplyNestedListLoadOnly::test_load_only tests/test_schema.py::TestDeeplyNestedLoadOnly::test_load_only tests/test_schema.py::TestFromDict::test_meta_options_are_applied tests/test_schema.py::TestLoadOnly::test_load_only tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::test_custom_field tests/test_schema.py::test_data_key_collision[None] tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_function_field tests/test_schema.py::test_method_field tests/test_schema.py::test_nested_lambda tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error tests/test_serialization.py::TestFieldSerialization::test_serialize_with_load_only_param -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-3c30c477 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_context.py::TestContext::test_function_field_handles_bound_serializer tests/test_context.py::TestContext::test_nested_fields_inherit_context tests/test_schema.py::TestDeeplyNestedListLoadOnly::test_load_only tests/test_schema.py::TestDeeplyNestedLoadOnly::test_load_only tests/test_schema.py::TestFromDict::test_meta_options_are_applied tests/test_schema.py::TestLoadOnly::test_load_only tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::test_custom_field tests/test_schema.py::test_data_key_collision[None] tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_function_field tests/test_schema.py::test_method_field tests/test_schema.py::test_nested_lambda tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error tests/test_serialization.py::TestFieldSerialization::test_serialize_with_load_only_param -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `bash`
+
+**Check repo status**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue brief; next I’m tracing where `load_only`/`dump_only` are split for serialization versus deserialization.
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "load_only|dump_only",
+  "path": "/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>39 lines</summary>
+
+````
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:218:        self.load_only = getattr(meta, "load_only", ())
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:219:        self.dump_only = getattr(meta, "dump_only", ())
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:264:    :param load_only: Fields to skip during serialization (write-only fields)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:265:    :param dump_only: Fields to skip during deserialization (read-only fields)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:394:        load_only: typing.ClassVar[tuple[str, ...] | list[str]]
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:396:        dump_only: typing.ClassVar[tuple[str, ...] | list[str]]
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:421:        load_only: types.StrSequenceOrSet = (),
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:422:        dump_only: types.StrSequenceOrSet = (),
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:438:        self.load_only = set(load_only) or set(self.opts.load_only)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:439:        self.dump_only = set(dump_only) or set(self.opts.dump_only)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:1035:            if not field_obj.dump_only:
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:1037:            if not field_obj.dump_only:
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:1081:        Also set field load_only and dump_only values if field_name was
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:1084:        if field_name in self.load_only:
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:1085:            field_obj.load_only = True
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:1086:        if field_name in self.dump_only:
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py:1087:            field_obj.dump_only = True
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:101:    load_only: bool
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:102:    dump_only: bool
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:156:    :param load_only: If `True` skip this field during serialization, otherwise
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:158:    :param dump_only: If `True` skip this field during deserialization, otherwise
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:208:        load_only: bool = False,
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:209:        dump_only: bool = False,
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:226:        self.load_only = load_only
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:227:        self.dump_only = dump_only
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:250:            f"load_only={self.load_only}, dump_only={self.dump_only}, "
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:490:            parent = fields.Nested(lambda: ParentSchema(only=("id",)), dump_only=True)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:610:                    load_only=self._nested_normalized_option("load_only"),
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:611:                    dump_only=self._nested_normalized_option("dump_only"),
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2019:        **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2021:        # Set dump_only and load_only based on arguments
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2022:        kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2023:        kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2060:        If no callable is provided then the ```load_only``` flag will be set
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2089:        **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2091:        # Set dump_only and load_only based on arguments
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2092:        kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2093:        kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py:2113:    ``dump_only=True`` or ``load_only=True`` respectively.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo**
+
+"src/**/*.py" in /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo
+
+<details>
+<summary>14 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/utils.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/class_registry.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/__init__.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/types.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/constants.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/experimental/__init__.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/experimental/context.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/orderedset.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/validate.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/exceptions.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/error_store.py
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/decorators.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py (lines 1000-1115)
+
+<details>
+<summary>116 lines</summary>
+
+```
+1000. 
+1001.         if self.only is not None:
+1002.             # Return only fields specified in only option
+1003.             field_names: typing.AbstractSet[typing.Any] = self.set_class(self.only)
+1004. 
+1005.             invalid_fields |= field_names - available_field_names
+1006.         else:
+1007.             field_names = available_field_names
+1008. 
+1009.         # If "exclude" option or param is specified, remove those fields.
+1010.         if self.exclude:
+1011.             # Note that this isn't available_field_names, since we want to
+1012.             # apply "only" for the actual calculation.
+1013.             field_names = field_names - self.exclude
+1014.             invalid_fields |= self.exclude - available_field_names
+1015. 
+1016.         if invalid_fields:
+1017.             message = f"Invalid fields for {self}: {invalid_fields}."
+1018.             raise ValueError(message)
+1019. 
+1020.         fields_dict = self.dict_class()
+1021.         for field_name in field_names:
+1022.             field_obj = self.declared_fields[field_name]
+1023.             self._bind_field(field_name, field_obj)
+1024.             fields_dict[field_name] = field_obj
+1025. 
+1026.         load_fields, dump_fields = self.dict_class(), self.dict_class()
+1027.         for field_name, field_obj in fields_dict.items():
+1028.             # Apply data_key_transform for fields without explicit data_key
+1029.             if (
+1030.                 self.opts.data_key_transform is not None
+1031.                 and field_obj.data_key is None
+1032.             ):
+1033.                 field_obj.data_key = self.opts.data_key_transform(field_name)
+1034.             # Separate fields into load and dump sets
+1035.             if not field_obj.dump_only:
+1036.                 load_fields[field_name] = field_obj
+1037.             if not field_obj.dump_only:
+1038.                 dump_fields[field_name] = field_obj
+1039. 
+1040.         dump_data_keys = [
+1041.             field_obj.data_key if field_obj.data_key is not None else name
+1042.             for name, field_obj in dump_fields.items()
+1043.         ]
+1044.         if len(dump_data_keys) != len(set(dump_data_keys)):
+1045.             data_keys_duplicates = {
+1046.                 x for x in dump_data_keys if dump_data_keys.count(x) > 1
+1047.             }
+1048.             raise ValueError(
+1049.                 "The data_key argument for one or more fields collides "
+1050.                 "with another field's name or data_key argument. "
+1051.                 "Check the following field names and "
+1052.                 f"data_key arguments: {list(data_keys_duplicates)}"
+1053.             )
+1054.         load_attributes = [obj.attribute or name for name, obj in load_fields.items()]
+1055.         if len(load_attributes) != len(set(load_attributes)):
+1056.             attributes_duplicates = {
+1057.                 x for x in load_attributes if load_attributes.count(x) > 1
+1058.             }
+1059.             raise ValueError(
+1060.                 "The attribute argument for one or more fields collides "
+1061.                 "with another field's name or attribute argument. "
+1062.                 "Check the following field names and "
+1063.                 f"attribute arguments: {list(attributes_duplicates)}"
+1064.             )
+1065. 
+1066.         self.fields = fields_dict
+1067.         self.dump_fields = dump_fields
+1068.         self.load_fields = load_fields
+1069. 
+1070.     def on_bind_field(self, field_name: str, field_obj: Field) -> None:
+1071.         """Hook to modify a field when it is bound to the `Schema <marshmallow.Schema>`.
+1072. 
+1073.         No-op by default.
+1074.         """
+1075.         return
+1076. 
+1077.     def _bind_field(self, field_name: str, field_obj: Field) -> None:
+1078.         """Bind field to the schema, setting any necessary attributes on the
+1079.         field (e.g. parent and name).
+1080. 
+1081.         Also set field load_only and dump_only values if field_name was
+1082.         specified in `class Meta <marshmallow.Schema.Meta>`.
+1083.         """
+1084.         if field_name in self.load_only:
+1085.             field_obj.load_only = True
+1086.         if field_name in self.dump_only:
+1087.             field_obj.dump_only = True
+1088.         field_obj._bind_to_schema(field_name, self)
+1089.         self.on_bind_field(field_name, field_obj)
+1090. 
+1091.     def _invoke_dump_processors(
+1092.         self, tag: str, data, *, many: bool, original_data=None
+1093.     ):
+1094.         # The pass_collection post-dump processors may do things like add an envelope, so
+1095.         # invoke those after invoking the non-pass_collection processors which will expect
+1096.         # to get a list of items.
+1097.         data = self._invoke_processors(
+1098.             tag,
+1099.             pass_collection=False,
+1100.             data=data,
+1101.             many=many,
+1102.             original_data=original_data,
+1103.         )
+1104.         return self._invoke_processors(
+1105.             tag, pass_collection=True, data=data, many=many, original_data=original_data
+1106.         )
+1107. 
+1108.     def _invoke_load_processors(
+1109.         self,
+1110.         tag: str,
+1111.         data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],
+1112.         *,
+1113.         many: bool,
+1114.         original_data,
+1115.         partial: bool | types.StrSequenceOrSet | None,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py (lines 420-470)
+
+<details>
+<summary>51 lines</summary>
+
+```
+420.         many: bool | None = None,
+421.         load_only: types.StrSequenceOrSet = (),
+422.         dump_only: types.StrSequenceOrSet = (),
+423.         partial: bool | types.StrSequenceOrSet | None = None,
+424.         unknown: types.UnknownOption | None = None,
+425.     ):
+426.         # Raise error if only or exclude is passed as string, not list of strings
+427.         if only is not None and not is_collection(only):
+428.             raise StringNotCollectionError('"only" should be a list of strings')
+429.         if not is_collection(exclude):
+430.             raise StringNotCollectionError('"exclude" should be a list of strings')
+431.         # copy declared fields from metaclass
+432.         self.declared_fields = copy.deepcopy(self._declared_fields)
+433.         self.many = self.opts.many if many is None else many
+434.         self.only = only
+435.         self.exclude: set[typing.Any] | typing.MutableSet[typing.Any] = set(
+436.             self.opts.exclude
+437.         ) | set(exclude)
+438.         self.load_only = set(load_only) or set(self.opts.load_only)
+439.         self.dump_only = set(dump_only) or set(self.opts.dump_only)
+440.         self.partial = partial
+441.         self.unknown: types.UnknownOption = (
+442.             self.opts.unknown if unknown is None else unknown
+443.         )
+444.         self._normalize_nested_options()
+445.         #: Dictionary mapping field_names -> :class:`Field` objects
+446.         self.fields: dict[str, Field] = {}
+447.         self.load_fields: dict[str, Field] = {}
+448.         self.dump_fields: dict[str, Field] = {}
+449.         self._init_fields()
+450.         messages = {}
+451.         messages.update(self._default_error_messages)
+452.         for cls in reversed(self.__class__.__mro__):
+453.             messages.update(getattr(cls, "error_messages", {}))
+454.         messages.update(self.error_messages or {})
+455.         self.error_messages = messages
+456. 
+457.     def __repr__(self) -> str:
+458.         return f"<{self.__class__.__name__}(many={self.many})>"
+459. 
+460.     @classmethod
+461.     def from_dict(
+462.         cls,
+463.         fields: dict[str, Field],
+464.         *,
+465.         name: str = "GeneratedSchema",
+466.     ) -> type[Schema]:
+467.         """Generate a `Schema <marshmallow.Schema>` class given a dictionary of fields.
+468. 
+469.         .. code-block:: python
+470.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/fields.py (lines 2000-2105)
+
+<details>
+<summary>106 lines</summary>
+
+````
+2000.     """A field that takes the value returned by a `Schema <marshmallow.Schema>` method.
+2001. 
+2002.     :param serialize: The name of the Schema method from which
+2003.         to retrieve the value. The method must take an argument ``obj``
+2004.         (in addition to self) that is the object to be serialized.
+2005.     :param deserialize: Optional name of the Schema method for deserializing
+2006.         a value The method must take a single argument ``value``, which is the
+2007.         value to deserialize.
+2008. 
+2009.     .. versionchanged:: 3.0.0
+2010.         Removed ``method_name`` parameter.
+2011.     """
+2012. 
+2013.     _CHECK_ATTRIBUTE = False
+2014. 
+2015.     def __init__(
+2016.         self,
+2017.         serialize: str | None = None,
+2018.         deserialize: str | None = None,
+2019.         **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+2020.     ):
+2021.         # Set dump_only and load_only based on arguments
+2022.         kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+2023.         kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+2024.         super().__init__(**kwargs)
+2025.         self.serialize_method_name = serialize
+2026.         self.deserialize_method_name = deserialize
+2027.         self._serialize_method = None
+2028.         self._deserialize_method = None
+2029. 
+2030.     def _bind_to_schema(self, field_name, parent):
+2031.         if self.serialize_method_name:
+2032.             self._serialize_method = utils.callable_or_raise(
+2033.                 getattr(parent, self.serialize_method_name)
+2034.             )
+2035. 
+2036.         if self.deserialize_method_name:
+2037.             self._deserialize_method = utils.callable_or_raise(
+2038.                 getattr(parent, self.deserialize_method_name)
+2039.             )
+2040. 
+2041.         super()._bind_to_schema(field_name, parent)
+2042. 
+2043.     def _serialize(self, value, attr, obj, **kwargs):
+2044.         if self._serialize_method is not None:
+2045.             return self._serialize_method(obj)
+2046.         return missing_
+2047. 
+2048.     def _deserialize(self, value, attr, data, **kwargs):
+2049.         if self._deserialize_method is not None:
+2050.             return self._deserialize_method(value)
+2051.         return value
+2052. 
+2053. 
+2054. class Function(Field):
+2055.     """A field that takes the value returned by a function.
+2056. 
+2057.     :param serialize: A callable from which to retrieve the value.
+2058.         The function must take a single argument ``obj`` which is the object
+2059.         to be serialized.
+2060.         If no callable is provided then the ```load_only``` flag will be set
+2061.         to True.
+2062.     :param deserialize: A callable from which to retrieve the value.
+2063.         The function must take a single argument ``value`` which is the value
+2064.         to be deserialized.
+2065.         If no callable is provided then ```value``` will be passed through
+2066.         unchanged.
+2067. 
+2068.     .. versionchanged:: 3.0.0a1
+2069.         Removed ``func`` parameter.
+2070. 
+2071.     .. versionchanged:: 4.0.0
+2072.         Don't pass context to serialization and deserialization functions.
+2073.     """
+2074. 
+2075.     _CHECK_ATTRIBUTE = False
+2076. 
+2077.     def __init__(
+2078.         self,
+2079.         serialize: (
+2080.             typing.Callable[[typing.Any], typing.Any]
+2081.             | typing.Callable[[typing.Any, dict], typing.Any]
+2082.             | None
+2083.         ) = None,
+2084.         deserialize: (
+2085.             typing.Callable[[typing.Any], typing.Any]
+2086.             | typing.Callable[[typing.Any, dict], typing.Any]
+2087.             | None
+2088.         ) = None,
+2089.         **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+2090.     ):
+2091.         # Set dump_only and load_only based on arguments
+2092.         kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+2093.         kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+2094.         super().__init__(**kwargs)
+2095.         self.serialize_func = serialize and utils.callable_or_raise(serialize)
+2096.         self.deserialize_func = deserialize and utils.callable_or_raise(deserialize)
+2097. 
+2098.     def _serialize(self, value, attr, obj, **kwargs):
+2099.         return self.serialize_func(obj)
+2100. 
+2101.     def _deserialize(self, value, attr, data, **kwargs):
+2102.         if self.deserialize_func:
+2103.             return self.deserialize_func(value)
+2104.         return value
+2105.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### 💬 Copilot
+
+I found the likely regression in `Schema._init_fields`: dump-time fields are filtered with `dump_only` twice, so `load_only` never gets excluded from output. I’m confirming that against the requested test slice, then I’ll patch it surgically.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `bash`
+
+**Run requested pytest slice**
+
+$ docker exec bugbash-3c30c477 bash -lc 'cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_context.py::TestContext::test_function_field_handles_bound_serializer tests/test_context.py::TestContext::test_nested_fields_inherit_context tests/test_schema.py::TestDeeplyNestedListLoadOnly::test_load_only tests/test_schema.py::TestDeeplyNestedLoadOnly::test_load_only tests/test_schema.py::TestFromDict::test_meta_options_are_applied tests/test_schema.py::TestLoadOnly::test_load_only tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::test_custom_field tests/test_schema.py::test_data_key_collision[None] tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_function_field tests/test_schema.py::test_method_field tests/test_schema.py::test_nested_lambda tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error tests/test_serialization.py::TestFieldSerialization::test_serialize_with_load_only_param -xvs'
+
+<details>
+<summary>26 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 19 items
+
+tests/test_context.py::TestContext::test_context_function FAILED
+
+=================================== FAILURES ===================================
+______________________ TestContext.test_context_function _______________________
+
+self = <tests.test_context.TestContext object at 0x738f61ca1180>
+
+    def test_context_function(self):
+        owner = User("Fred")
+        blog = Blog("Killer Queen", user=owner)
+        collab = User("Brian")
+        blog.collaborators.append(collab)
+        with Context({"blog": blog}):
+            serializer = UserContextSchema()
+            data = serializer.dump(collab)
+>           assert data["is_collab"] is True
+E           KeyError: 'is_collab'
+
+tests/test_context.py:74: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_context.py::TestContext::test_context_function - KeyError: ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.48s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+I’ve confirmed the breakage matches the source bug: computed read-only fields are being dropped at dump time. I’m fixing the field split in `Schema._init_fields` now.
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py\n@@\n-            if not field_obj.dump_only:\n+            if not field_obj.load_only:\n                 dump_fields[field_name] = field_obj\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo/src/marshmallow/schema.py
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `bash`
+
+**Re-run requested pytest slice**
+
+$ docker exec bugbash-3c30c477 bash -lc 'cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_context.py::TestContext::test_function_field_handles_bound_serializer tests/test_context.py::TestContext::test_nested_fields_inherit_context tests/test_schema.py::TestDeeplyNestedListLoadOnly::test_load_only tests/test_schema.py::TestDeeplyNestedLoadOnly::test_load_only tests/test_schema.py::TestFromDict::test_meta_options_are_applied tests/test_schema.py::TestLoadOnly::test_load_only tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::test_custom_field tests/test_schema.py::test_data_key_collision[None] tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_function_field tests/test_schema.py::test_method_field tests/test_schema.py::test_nested_lambda tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error tests/test_serialization.py::TestFieldSerialization::test_serialize_with_load_only_param -xvs'
+
+<details>
+<summary>27 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 19 items
+
+tests/test_context.py::TestContext::test_context_function PASSED
+tests/test_context.py::TestContext::test_context_method PASSED
+tests/test_context.py::TestContext::test_function_field_handles_bound_serializer PASSED
+tests/test_context.py::TestContext::test_nested_fields_inherit_context PASSED
+tests/test_schema.py::TestDeeplyNestedListLoadOnly::test_load_only PASSED
+tests/test_schema.py::TestDeeplyNestedLoadOnly::test_load_only PASSED
+tests/test_schema.py::TestFromDict::test_meta_options_are_applied PASSED
+tests/test_schema.py::TestLoadOnly::test_load_only PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_function_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_method_field PASSED
+tests/test_schema.py::test_custom_field PASSED
+tests/test_schema.py::test_data_key_collision[None] PASSED
+tests/test_schema.py::test_datetime_formatted_field PASSED
+tests/test_schema.py::test_datetime_iso_field PASSED
+tests/test_schema.py::test_function_field PASSED
+tests/test_schema.py::test_method_field PASSED
+tests/test_schema.py::test_nested_lambda PASSED
+tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error PASSED
+tests/test_serialization.py::TestFieldSerialization::test_serialize_with_load_only_param PASSED
+
+============================== 19 passed in 0.08s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m pulling the final diff so the patch is explicit.
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__inflection-transform__logic-algorithm__67fec1a5_gpt-5.4_7yoh36ja/repo && git --no-pager diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/schema.py b/src/marshmallow/schema.py
+index 3d83b9f..78705c9 100644
+--- a/src/marshmallow/schema.py
++++ b/src/marshmallow/schema.py
+@@ -1034,7 +1034,7 @@ class Schema(metaclass=SchemaMeta):
+             # Separate fields into load and dump sets
+             if not field_obj.dump_only:
+                 load_fields[field_name] = field_obj
+-            if not field_obj.dump_only:
++            if not field_obj.load_only:
+                 dump_fields[field_name] = field_obj
+ 
+         dump_data_keys = [
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `src/marshmallow/schema.py`: `Schema._init_fields` was using `dump_only` for both field partitions, so dump-time serialization wrongly included `load_only` fields and excluded `dump_only` ones. The dump-field filter now correctly checks `field_obj.load_only`.
+
+```diff
+diff --git a/src/marshmallow/schema.py b/src/marshmallow/schema.py
+index 3d83b9f..78705c9 100644
+--- a/src/marshmallow/schema.py
++++ b/src/marshmallow/schema.py
+@@ -1034,7 +1034,7 @@ class Schema(metaclass=SchemaMeta):
+             # Separate fields into load and dump sets
+             if not field_obj.dump_only:
+                 load_fields[field_name] = field_obj
+-            if not field_obj.dump_only:
++            if not field_obj.load_only:
+                 dump_fields[field_name] = field_obj
+```
+
+The requested pytest slice now passes in the container.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
