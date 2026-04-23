@@ -1034,7 +1034,7 @@ class Schema(metaclass=SchemaMeta):
             # Separate fields into load and dump sets
             if not field_obj.dump_only:
                 load_fields[field_name] = field_obj
-            if not field_obj.dump_only:
+            if not field_obj.load_only:
                 dump_fields[field_name] = field_obj
 
         dump_data_keys = [
